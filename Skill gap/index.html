@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Gap Analyzer</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-glow"></div>
+
+    <div class="container">
+        <header class="app-header">
+            <h1>Skill Gap <span>Analyzer</span></h1>
+            <p>Bridge the gap between your skills and industry standards</p>
+        </header>
+
+        <section class="glass-card main-input-card">
+            <div class="input-field">
+                <label for="skillInput">List Your Skills</label>
+                <input type="text" id="skillInput" placeholder="e.g. Java, SQL, Python, React...">
+                <small>Comma separated values</small>
+            </div>
+
+            <div class="input-field">
+                <label for="roleSelect">Target Career Role</label>
+                <select id="roleSelect">
+                    <option value="" disabled selected>Select your domain</option>
+                    <option value="frontend">Frontend Developer</option>
+                    <option value="backend">Backend Developer</option>
+                    <option value="fullstack">Full Stack Developer</option>
+                    <option value="dataanalyst">Data Analyst</option>
+                    <option value="datascientist">Data Scientist</option>
+                    <option value="aiml">AI / ML Engineer</option>
+                    <option value="cyber">Cyber Security Specialist</option>
+                    <option value="cloud">Cloud Architect</option>
+                    <option value="mobile">Mobile App Developer</option>
+                    <option value="devops">DevOps Engineer</option>
+                </select>
+            </div>
+
+            <button class="btn-primary" id="analyzeBtn">Analyze Gap & Growth</button>
+        </section>
+
+        <!-- LOADER -->
+        <div id="loader" class="loader-container hidden">
+            <div class="spinner"></div>
+            <p>Comparing your profile with market requirements...</p>
+        </div>
+
+        <!-- RESULTS SECTION -->
+        <div id="results" class="hidden">
+            <div id="introCard" class="glass-card fade-in"></div>
+
+            <div class="glass-card analysis-card fade-in">
+                <h3>Match Analysis</h3>
+                <div class="percentage-wrap">
+                    <div id="scoreCircle" class="score-circle">
+                        <span id="scoreVal">0%</span>
+                    </div>
+                    <p id="motivationalMessage" style="margin-top: 15px;"></p>
+                </div>
+                
+                <div class="skills-comparison">
+                    <div class="skill-box">
+                        <h4>✅ Skills You Have</h4>
+                        <div id="matchedList" class="tag-cloud"></div>
+                    </div>
+                    <div class="skill-box">
+                        <h4>❌ Required Skills (Missing)</h4>
+                        <div id="requiredList" class="tag-cloud"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card future-card fade-in">
+                <h3>Future Growth & Market Demand</h3>
+                <div class="future-grid">
+                    <div class="scope-stat">
+                        <label>Salary Range</label>
+                        <span id="salaryRange"></span>
+                    </div>
+                    <div class="scope-stat">
+                        <label>Market Trend</label>
+                        <span id="jobTrend"></span>
+                    </div>
+                    <div class="scope-list">
+                        <label>Opportunities</label>
+                        <ul id="futurePoints"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="roadmap-resource-section fade-in">
+                <div class="glass-card">
+                    <h3>Your Career Roadmap</h3>
+                    <div id="roadmapSteps" class="roadmap"></div>
+                </div>
+                <div class="glass-card">
+                    <h3>Learning Resources</h3>
+                    <div id="resourceLinks" class="resource-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </aside>
+    <!-- SCRIPT PLACED AT THE BOTTOM -->
+    <script src="index.js"></script>
+</body>
+</html>
